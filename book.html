@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="register-box">
+    <h2>สมัครสมาชิก</h2>
+
+    <div class="input-box">
+        <input type="nawe" required>
+        <label>ชื่อ-นามสกล</label>
+    </div>
+
+    <div class="input-box">
+        <input type="student ID" required>
+        <label>รหัสนักเรียน/นักศึกษา</label>
+    </div>
+
+    <div class="input-box">
+        <input type="branch" required>
+        <label>สาขา / แผนก</label>
+    </div>
+
+    <div class="input-box">
+        <input type="telephone number" required>
+        <label>เบอร์โทรศัพท์</label>
+    </div>
+
+    <div class="input-box">
+        <input type="email" required>
+        <label>อีเมล</label>
+    </div>
+
+    <button class="register-btn"><a href="save_member.php" class="btn-link">บันทึกข้อมูลสมาชิก</button></a>
+    <a href="save_member.php" class="btn-link"></a>
+    
+    <p class="login-link">
+        มีบัญชีอยู่แล้วใช่ไหม <a href="index.html">login ➜</a>
+    </p>
+</div>
+</body>
+</html>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #ffffff; /* สีขาว */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-box {
+    width: 380px;
+    background: #b9dcff; /* ฟ้าอ่อน */
+    padding: 30px;
+    border-radius: 22px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    color: #070707;
+}
+
+.register-box h2 {
+    text-align: center;
+    color: #1e3a8a; /* น้ำเงินเข้ม */
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.register-box h2 span {
+    color: #000000;
+}
+
+.input-box {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 2px solid #000000;
+    background: transparent;
+    color: #000000;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #ffffff;
+    pointer-events: none;
+    transition: 0.3s;
+    background: transparent;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #000000;
+    pointer-events: none;
+    transition: 0.3s;
+    background: transparent;
+}
+/* ตอนคลิกช่องกรอก */
+.register-box input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -8px;
+    font-size: 12px;
+    color: #ffffff;
+    background: #000000;
+    padding: 0 6px;
+}
+
+/* ปุ่มบันทึก */
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+    background: #6cb0e7;   /* สีฟ้าปุ่ม */
+    color: #ffffff;        /* ตัวหนังสือสีขาว */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.register-box button:hover {
+  color: #ffffff;
+}
+/* ข้อความล่าง */
+.login-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #1d5be0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+</style>

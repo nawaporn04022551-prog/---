@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>คืนหนังสือ</title>
+
+<style>
+body{
+  font-family: Tahoma, sans-serif;
+  background:#f5f7fb;
+}
+
+.container{
+  max-width:900px;
+  margin:40px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2{
+  background:#5fa0e3;
+  color:#fff;
+  padding:15px;
+  border-radius:12px;
+}
+
+.content{
+  display:flex;
+  gap:20px;
+  margin-top:20px;
+}
+
+.form-box{
+  flex:2;
+}
+
+.detail-box{
+  flex:1;
+  background:#fff6db;
+  border:2px solid #f1c40f;
+  border-radius:15px;
+  padding:15px;
+}
+
+label{
+  font-weight:bold;
+  display:block;
+  margin-top:15px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  margin-top:25px;
+  padding:15px;
+  background:#f1c40f;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#e0b90a;
+}
+
+.status{
+  color:red;
+  font-weight:bold;
+}
+.success{
+  color:green;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>คืนหนังสือ</h2>
+
+  <div class="content">
+    <!-- ฟอร์มคืนหนังสือ -->
+    <div class="form-box">
+      <label>รหัสนักศึกษา</label>
+      <input type="text" id="studentId" readonly>
+
+      <label>รหัสหนังสือ</label>
+      <input type="text" id="bookId" readonly>
+
+      <label>วันที่คืน</label>
+      <input type="date" id="returnDate">
+
+      <button onclick="returnBook()">ยืนยันการคืนหนังสือ</button>
+    </div>
+
+    <!-- รายละเอียดหนังสือ -->
+    <div class="detail-box">
+      <h3>รายละเอียดหนังสือ</h3>
+      <p>ชื่อหนังสือ : <span id="bookName">-</span></p>
+      <p>วันที่ยืม : <span id="borrowDate">-</span></p>
+      <p>กำหนดคืน : <span id="dueDate">-</span></p>
+      <p>สถานะ : <span id="status" class="status">กำลังยืม</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const borrowData = JSON.parse(localStorage.getItem("borrowData"));
+
+if(borrowData){
+  document.getElementById("studentId").value = borrowData.studentId;
+  document.getElementById("bookId").value = borrowData.bookId;
+  document.getElementById("bookName").innerText = borrowData.bookName;
+  document.getElementById("borrowDate").innerText = borrowData.borrowDate;
+  document.getElementById("dueDate").innerText = borrowData.dueDate;
+}else{
+  alert("ไม่พบข้อมูลการยืมหนังสือ");
+}
+
+function returnBook(){
+  const returnDate = document.getElementById("returnDate").value;
+
+  if(!returnDate){
+    alert("กรุณาเลือกวันที่คืน");
+    return;
+  }
+
+  borrowData.status = "คืนแล้ว";
+  borrowData.returnDate = returnDate;
+
+  localStorage.setItem("borrowData", JSON.stringify(borrowData));
+
+  document.getElementById("status").innerText = "คืนแล้ว";
+  document.getElementById("status").className = "success";
+
+  alert("คืนหนังสือเรียบร้อย");
+}
+let history = JSON.parse(localStorage.getItem("borrowHistory")) || [];
+
+history = history.map(item => {
+  if(item.bookId === borrowData.bookId){
+    item.status = "คืนแล้ว";
+    item.returnDate = returnDate;
+  }
+  return item;
+});
+
+localStorage.setItem("borrowHistory", JSON.stringify(history));
+
+</script>
+
+</body>
+</html>
